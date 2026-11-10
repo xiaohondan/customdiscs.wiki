@@ -26,3 +26,7 @@
 
 ## Disclosure / 如实说明
 This project is **unrelated** to any other mod sharing the "Custom Discs" name — it is an independent redesign and implementation. Source code was AI-assisted (based on official public API docs). For the full honest disclosure, see [Disclosure](Disclosure).
+
+## Technical Documentation / 技术文档
+- For architecture, source-code layout and developer references, see the auto-generated **DeepWiki**: https://deepwiki.com/xiaohondan/customdiscs
+- （架构说明、源码结构、开发者参考请看自动生成的 DeepWiki：https://deepwiki.com/xiaohondan/customdiscs）
