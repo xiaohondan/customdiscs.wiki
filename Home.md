@@ -23,6 +23,3 @@
    从创造标签页拿唱片，或运行命令，放进唱片机即可播放。
 
 > Browse the sidebar: Features · Installation · Configuration · Commands · Version Matrix · Troubleshooting · FAQ · Changelog · Disclosure.
-
-## Disclosure / 如实说明
-This project is **unrelated** to any other mod sharing the "Custom Discs" name — it is an independent redesign and implementation. Source code was AI-assisted (based on official public API docs). For the full honest disclosure, see [Disclosure](Disclosure).
