@@ -1,1 +1,23 @@
-Welcome to the customdiscs wiki!
+# Neko Custom Discs
+
+用**本地 `.ogg` 音乐文件**自定义《我的世界》唱片的模组。把你的音乐丢进游戏目录里的文件夹，游戏内设置一下路径，就能拿到一张张能放进唱片机播放的自定义唱片。
+
+## 三平台支持
+- **Fabric**（21 个 MC 版本，已发布）
+- **Forge**（21 个 MC 版本，已发布）
+- **NeoForge**（规划中，暂未出包）
+
+## 下载
+- M 站项目：https://modrinth.com/mod/nekocustomdiscs
+- 许可证：MIT
+- 作者：小红蛋
+
+## 30 秒上手
+1. 在游戏目录建一个文件夹（默认 `customdiscs_music`），把你的 `.ogg` 音乐丢进去；
+2. 进游戏，通过 Mod Menu（Fabric）或设置按钮（Forge）打开「Neko Custom Discs 设置」，确认音乐源路径；
+3. 从创造模式标签页拿唱片，或输入命令 `/customdiscs give <文件名>`，放进唱片机即可播放。
+
+> 详细玩法见右侧导航：**安装指南 · 配置与使用 · 命令参考 · 版本支持矩阵 · 常见问题**。
+
+## 一点说明
+本项目与市面同名 Custom Discs 无任何关联，系独立重新设计与实现；源码由 AI 辅助生成（依据官方公开 API 文档）。平台若询问，按 [如实披露](如实披露) 如实回答，不隐瞒、不改写规避。
