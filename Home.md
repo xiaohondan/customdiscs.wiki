@@ -1,23 +1,27 @@
 # Neko Custom Discs
 
-用**本地 `.ogg` 音乐文件**自定义《我的世界》唱片的模组。把你的音乐丢进游戏目录里的文件夹，游戏内设置一下路径，就能拿到一张张能放进唱片机播放的自定义唱片。
+A Minecraft mod for playing **your own local `.ogg` music files** as custom music discs. Drop your tracks into a folder, point the in-game config at it, and you get playable custom discs for the jukebox.
 
-## 三平台支持
-- **Fabric**（21 个 MC 版本，已发布）
-- **Forge**（21 个 MC 版本，已发布）
-- **NeoForge**（规划中，暂未出包）
+*用本地 `.ogg` 音乐文件自定义《我的世界》唱片的模组。*
 
-## 下载
-- M 站项目：https://modrinth.com/mod/nekocustomdiscs
-- 许可证：MIT
-- 作者：小红蛋
+## Supported Loaders / 支持的平台
+- **Fabric** — 21 Minecraft versions, released / 已发布
+- **Forge** — 21 Minecraft versions, released / 已发布
+- **NeoForge** — Planned / 规划中（not yet built）
 
-## 30 秒上手
-1. 在游戏目录建一个文件夹（默认 `customdiscs_music`），把你的 `.ogg` 音乐丢进去；
-2. 进游戏，通过 Mod Menu（Fabric）或设置按钮（Forge）打开「Neko Custom Discs 设置」，确认音乐源路径；
-3. 从创造模式标签页拿唱片，或输入命令 `/customdiscs give <文件名>`，放进唱片机即可播放。
+## Download / 下载
+- **Modrinth**: https://modrinth.com/mod/nekocustomdiscs
+- **CurseForge**: coming soon / 敬请期待
+- License / 许可证: MIT
+- Author / 作者: 小红蛋 (Xiaohongdan)
 
-> 详细玩法见右侧导航：**安装指南 · 配置与使用 · 命令参考 · 版本支持矩阵 · 常见问题**。
+## Quick Start / 30 秒上手
+1. Create a folder in your game directory (default `customdiscs_music`) and drop your `.ogg` files in.
+   *在游戏目录建一个文件夹（默认 `customdiscs_music`），把 `.ogg` 音乐丢进去。*
+2. Launch the game, open **Neko Custom Discs** settings via Mod Menu (Fabric) or the config button (Forge), and confirm the music source path.
+3. Grab a disc from the Creative tab, or run `/customdiscs give <filename>`, then put it in a jukebox.
 
-## 一点说明
-本项目与市面同名 Custom Discs 无任何关联，系独立重新设计与实现；源码由 AI 辅助生成（依据官方公开 API 文档）。平台若询问，按 [如实披露](如实披露) 如实回答，不隐瞒、不改写规避。
+> See the sidebar for: Installation · Configuration · Commands · Version Matrix · FAQ.
+
+## Disclosure / 如实说明
+This project is **unrelated** to any other mod sharing the "Custom Discs" name — it is an independent redesign and implementation. Source code was AI-assisted (based on official public API docs). Per platform policy, disclosure is honest — see [Disclosure](如实披露).
