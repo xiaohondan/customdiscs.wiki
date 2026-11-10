@@ -7,4 +7,3 @@
 - [Troubleshooting / 故障排查](Troubleshooting)
 - [FAQ / 常见问题](FAQ)
 - [Changelog / 更新日志](Changelog)
-- [Disclosure / 如实披露](Disclosure)
