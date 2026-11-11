@@ -14,9 +14,14 @@ Place it into your client `mods/` folder.
 - **Cloth Config API** (provides the config UI / 提供配置界面)
 - **Mod Menu** (optional, adds the in-game settings entry / 可选，提供游戏内设置入口)
 
-> 26.x also needs **Java 25** and Loader ≥ `0.20.1`. / 26.x 需要 Java 25 与 Loader ≥ 0.20.1。
+| Minecraft Version Range / 版本范围 | Required Java / 所需 Java | Fabric Loader | Fabric API | Cloth Config API | Mod Menu (optional / 可选) |
+| --- | --- | --- | --- | --- | --- |
+| `1.20.1` – `1.21.11` (Legacy) | Java 21 | ≥ 0.14.21 | matched to MC / 跟随 MC | matched to MC / 跟随 MC | matched to MC / 跟随 MC |
+| `26.1` – `26.3` (Modern 26.x) | **Java 25** | ≥ 0.20.1 | `0.145.1+26.1`→`0.165.2+26.3` | `26.1.154`→`26.3.159` | `18.0.2`→`21.0.0` |
+
 
 ## Forge
+- **Java**: `1.20.1`–`1.21.11` uses Java 21; `26.1`–`26.3` requires **Java 25**. / Java 要求：1.20.1–1.21.11 用 Java 21，26.1–26.3 需 Java 25。
 - Install **Forge** for your Minecraft version (see [Version Matrix](Version-Matrix)).
   安装对应版本的 Forge（见版本矩阵）。
 - Drop the jar into `mods/`. / 把 jar 放进 `mods/`。

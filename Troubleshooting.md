@@ -23,3 +23,7 @@ Only `.ogg` (Minecraft's native sound format). Transcode other formats first.
 **What path should I use for the music source? / 音乐源路径填什么？**
 A folder name relative to the game directory (default `customdiscs_music`), or an absolute path. The settings UI explains it.
 相对游戏目录的文件夹名（默认 `customdiscs_music`）或绝对路径，设置界面内有说明。
+
+**Why might a disc stay silent in a jukebox on 1.21+? / 为什么 1.21+ 唱片机里唱片可能不发声？**
+On Minecraft 1.21+, physical jukebox playback relies on the `JukeboxSong` data-driven registry. The dynamic resource pack ships `assets` (`sounds.json` + `.ogg`) but does not include `data/minecraft/jukebox_song/*.json` data-pack definitions, so a custom disc inserted into a jukebox on 1.21+ may not produce sound. The disc itself still plays via its own playback; if jukebox sound is essential, check the latest release notes.
+在 1.21+，物理唱片机播放依赖 `JukeboxSong` 数据驱动注册表。动态资源包提供 `assets`（sounds.json + .ogg）但未包含 `data/minecraft/jukebox_song/*.json` 数据包定义，故 1.21+ 把自定义唱片插入唱片机后可能不发声。唱片本身仍可通过自身播放试听；若必须唱片机发声，请留意最新发布说明。

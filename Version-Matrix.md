@@ -22,3 +22,4 @@
   Fabric：`1.0.0-26.3` 已由作者在 26.3 实机测试通过；其余 20 版仅通过编译、CRC、class 数与元数据校验。
 - **Forge**: all 21 versions passed build / CRC / class-count / metadata checks (verification script all PASS), not yet individually in-game tested; 26.3 is recommended for first try.
   Forge：21 个版本均通过编译、CRC、class 数与元数据校验，尚未逐版实机验证，建议优先在 26.3 试用。
+
