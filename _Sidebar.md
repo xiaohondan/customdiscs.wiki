@@ -7,3 +7,4 @@
 - [Troubleshooting / 故障排查](Troubleshooting)
 - [FAQ / 常见问题](FAQ)
 - [Changelog / 更新日志](Changelog)
+- [Technical Reference / 技术参考文档](Technical-Reference)
