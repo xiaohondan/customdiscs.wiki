@@ -24,6 +24,8 @@
 
 > Browse the sidebar: Features · Installation · Configuration · Commands · Version Matrix · Troubleshooting · FAQ · Changelog · Disclosure.
 
+## Disclosure / 如实说明
+This project is **unrelated** to any other mod sharing the "Custom Discs" name — it is an independent redesign and implementation. Source code was AI-assisted (based on official public API docs). For the full honest disclosure, see [Disclosure](Disclosure).
 
 ## Technical Documentation / 技术文档
 - For architecture, source-code layout and developer references, see the auto-generated **DeepWiki**: https://deepwiki.com/xiaohondan/customdiscs
