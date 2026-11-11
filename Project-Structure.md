@@ -1,12 +1,12 @@
 # Project Structure / 项目结构
 
-> How the source repository is organized and built. For player docs, see [Home](Home).
-> 仓库如何组织与构建。玩家文档请见[首页](Home)。
+> How the source repository is organized and built. For the internal architecture and player guide, see [Architecture](Architecture). For player docs, see [Home](Home).
+> 仓库如何组织与构建。内部架构与玩家指南请见[系统架构](Architecture)，玩家文档请见[首页](Home)。
 
 ## Root Directory Structure / 根目录结构
 
 **English**
-The repository root holds configuration files, automation pipelines, branding assets, and the primary source trees supporting 21 Minecraft versions (plus a Forge tree).
+The repository root holds configuration files, automation pipelines, branding assets, and the primary source trees supporting 21 Minecraft versions (plus a Forge tree):
 
 ```
 .
@@ -52,6 +52,9 @@ The source is split into two independent trees (`legacy/` and `modern26/`) becau
 | Obfuscation Mappings / 混淆映射 | Yarn Mappings | **None** (Mojang official names) |
 | Key Identifiers / 关键标识 | Yarn names, `MusicDiscItem`, `jukeboxPlayable` | Mojang names (`Component`, `Item.Properties`, `PackRepository`) |
 
+Both trees deliver identical player-facing features — only the build toolchain and Java runtime differ, which is why 26.x needs Java 25. The mod's technical id (`customdiscs`) stays identical across every version to preserve save compatibility.
+两套构建树提供完全相同的玩家功能，仅工具链与 Java 运行时不同，这也是 26.x 需要 Java 25 的原因。模组的 mod 技术标识（`customdiscs`）在所有版本中保持一致，以保证存档兼容。
+
 **中文**
 源码拆成两套独立构建树（`legacy/` 与 `modern26/`），是因为 Minecraft 在 **26.1** 发生根本变化：放弃运行时混淆，并提高了底层 Java 要求。
 
@@ -63,25 +66,27 @@ The source is split into two independent trees (`legacy/` and `modern26/`) becau
 | 混淆映射 | Yarn Mappings | **无**（Mojang 官方命名） |
 | 主要代码标识符 | Yarn 类名、`MusicDiscItem`、`jukeboxPlayable` | Mojang 官方命名（`Component`、`Item.Properties`、`PackRepository`） |
 
-## Distribution Artifacts / 分发产物与清单
+两套构建树提供完全相同的玩家功能，仅工具链与 Java 运行时不同，这也是 26.x 需要 Java 25 的原因。模组的 mod 技术标识（`customdiscs`）在所有版本中保持一致，以保证存档兼容。
+
+## Distribution Artifacts / 分发产物与清单存储
 
 **English**
-`dist/` stores prebuilt `.jar` files for all 21 versions, with `release-manifest.json` as the authoritative metadata registry (version slugs, loaders, dependency mappings, changelogs, SHA1 hashes). Prebuilding avoids rebuilding 21 Loom chains per release (4–13 min each).
+`dist/` stores prebuilt `.jar` files for all 21 versions, with `release-manifest.json` as the authoritative metadata registry (version slugs, loaders, dependency mappings, changelogs, SHA1 hashes). Prebuilding avoids rebuilding 21 Loom chains per release (4–13 min each), guaranteeing determinism, instant reproducibility, and fast CI sync.
 
 **中文**
-`dist/` 存放全部 21 个版本的预编译 `.jar`，并配套 `release-manifest.json` 作为权威元数据登记表（版本 slug、加载器、依赖映射、更新日志、SHA1 哈希）。预编译避免了每次发布重建 21 条 Loom 链（每个 4–13 分钟）。
+`dist/` 存放全部 21 个版本的预编译 `.jar`，并配套 `release-manifest.json` 作为权威元数据登记表（版本 slug、加载器、依赖映射、更新日志、SHA1 哈希）。预编译避免了每次发布重建 21 条 Loom 链（每个 4–13 分钟），保证了确定性、即时的可复现性，以及快速的 CI 同步。
 
-## Automation & Tooling / 自动化与工具
+## Automation & Tooling / 自动化、工具与忽略项
 
 **English**
 - **CI**: `.github/workflows/publish-modrinth.yml` triggers on pushes touching `dist/**` or `release-manifest.json`, mirroring releases to Modrinth.
 - **Sync script**: `tools/sync_modrinth.py` compares local SHA1 against remote state, creating missing versions or replacing mismatched binaries (idempotent).
-- **`.gitignore`**: excludes Gradle build caches, Python bytecodes, heavy client jars, and local secrets.
+- **`.gitignore`**: excludes Gradle build caches (`.gradle/`, `build/`, `build26/`), Python bytecodes (`__pycache__/`), heavy client jars (`tools/26.3-client.jar`, `loom-cache/`), and local secrets (`.env`, tokens).
 
 **中文**
 - **CI**：`.github/workflows/publish-modrinth.yml` 在推送改动 `dist/**` 或 `release-manifest.json` 时触发，把发布内容镜像到 Modrinth。
 - **同步脚本**：`tools/sync_modrinth.py` 比对本地 SHA1 与远端状态，创建缺失版本或替换不匹配二进制（幂等）。
-- **`.gitignore`**：排除 Gradle 构建缓存、Python 字节码、较大的客户端 jar，以及本地密钥。
+- **`.gitignore`**：排除 Gradle 构建缓存（`.gradle/`、`build/`、`build26/`）、Python 字节码（`__pycache__/`）、较大的客户端 jar（`tools/26.3-client.jar`、`loom-cache/`），以及本地密钥（`.env`、token）。
 
 ## Forge & Platforms / Forge 与发布平台
 
