@@ -37,13 +37,13 @@ Neko Custom Discs is a Fabric mod designed to turn local `.ogg` music files into
 **中文**
 **Neko Custom Discs** 是一个 Fabric 模组，作用是把玩家本地的 `.ogg` 音乐文件变成 Minecraft 里的自定义音乐唱片。它通过 **Cloth Config** 提供游戏内配置界面，扫描用户指定的本地目录寻找音频素材，动态注册自定义唱片物品（record item），并在运行时写出运行时资源包（runtime resource pack）。工程上支持 **21 个 Minecraft 版本**（从 `1.20.1` 到 `26.3`），源码分为两套独立的构建树：`legacy/`（旧版）与 `modern26/`（26.x 新版）。分发方式是在 `dist/` 目录中预编译好所有版本的成品 jar，再借助版本清单 `release-manifest.json` 自动同步到 Modrinth。
 
-**Core capabilities / 核心能力**
+**核心能力 / Core Capabilities**
 - In-game configuration UI via **Cloth Config**.（通过 Cloth Config 提供游戏内配置界面。）
 - Scans a user-designated local directory for audio assets.（扫描用户指定的本地目录，寻找音频素材。）
 - Dynamically registers custom record items.（动态注册自定义唱片物品。）
 - Writes a runtime resource pack at runtime so the client can play the music.（在运行时写出运行时资源包，让客户端能播放这些音乐。）
 
-**Engineering scale / 工程规模**
+**工程规模 / Engineering Scale**
 - **21** Minecraft versions, `1.20.1` → `26.3`.（支持 21 个 Minecraft 版本，从 1.20.1 到 26.3。）
 - Two independent build trees: `legacy/` and `modern26/`.（两套独立构建树：legacy/ 与 modern26/。）
 - Prebuilt jars in `dist/` + `release-manifest.json` drive automatic Modrinth sync.（dist/ 中的预编译 jar 配合 release-manifest.json 实现 Modrinth 自动同步。）
@@ -134,15 +134,14 @@ Custom record items are generated dynamically for every discovered `.ogg` file. 
 **English**
 To make custom audio files audible within the Minecraft client, the mod dynamically writes a temporary resource pack structure.
 
-**Resource Generation Data Flow**
-1. **Directory Generation**: Files are compiled into `resourcepacks/CustomDiscs/`.
-2. **Asset Structure**: The mod writes `assets/customdiscs/sounds.json` alongside the copied `.ogg` assets.
-3. **Runtime Mounting**: A best-effort invocation of `ResourcePackManager` (legacy) or `PackRepository` (modern 26.x) attempts to automatically activate the `CustomDiscs` resource pack at runtime. If automatic mounting fails, players must manually enable it under `Options` → `Resource Packs`.
+**资源生成数据流 / Resource Generation Data Flow**
+1. **Directory Generation / 目录生成**: Files are compiled into `resourcepacks/CustomDiscs/`.
+2. **Asset Structure / 素材结构**: The mod writes `assets/customdiscs/sounds.json` alongside the copied `.ogg` assets.
+3. **Runtime Mounting / 运行时挂载**: A best-effort invocation of `ResourcePackManager` (legacy) or `PackRepository` (modern 26.x) attempts to automatically activate the `CustomDiscs` resource pack at runtime. If automatic mounting fails, players must manually enable it under `Options` → `Resource Packs`.
 
 **中文**
 为了让这些自定义音频文件能在 Minecraft 客户端里被听见，模组会动态写出一个临时资源包结构。
 
-**资源生成数据流**
 1. **目录生成**：文件被编译进 `resourcepacks/CustomDiscs/`；
 2. **素材结构**：模组写出 `assets/customdiscs/sounds.json`，并一并复制 `.ogg` 音频素材；
 3. **运行时挂载**：模组以「尽力而为」的方式调用 `ResourcePackManager`（legacy）或 `PackRepository`（modern26），尝试在运行时自动激活 `CustomDiscs` 资源包。如果自动挂载失败，玩家需要手动在 `Options` → `Resource Packs` 里启用它。
